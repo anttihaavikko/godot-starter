@@ -14,6 +14,9 @@ printf "Project name: ${COLOR}${GAME}${NC}\n"
 echo "----------------------------------------------------------"
 # cp _export_presets.cfg export_presets.cfg
 
+echo "Removing starter kit license file..."
+rm LICENSE
+
 cat _export_presets.cfg | sed -e "s/%PROJECT_NAME%/${GAME}/g" > export_presets.cfg
 echo "✅ Created export preset file"
 

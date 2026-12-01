@@ -5,12 +5,14 @@ class_name ButtonHover extends Button
 @export var focus_size := 1.05
 @export var focus_angle := 1
 
-var sound_index := 2
+var sound_index := 13
 
 func _ready():
 	mouse_entered.connect(hover_in)
 	mouse_exited.connect(hover_out)
 	pressed.connect(hover_out)
+	focus_entered.connect(hover_in)
+	focus_exited.connect(hover_out)
 
 	if resize_border:
 		override_border("normal")

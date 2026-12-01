@@ -25,32 +25,36 @@ func _init() -> void:
 func _ready() -> void:
 	prepare()
 	show()
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(0.3).timeout
 	open()
 
 func prepare():
-	# var win := DisplayServer.window_get_size()
-	var win := Vector2(2048, 1080)
-	left.set_size(Vector2(win.x * 0.5, win.y * 2) / get_tree().root.content_scale_factor, true)
-	right.set_size(Vector2(win.x * 0.5, win.y * 2) / get_tree().root.content_scale_factor, true)
+	left.pivot_offset_ratio = Vector2(0, 0)
+	right.pivot_offset_ratio = Vector2(1, 0)
+	pass
 
 func open():
 	prepare()
 	get_tree().create_tween().tween_property(left, "scale", Vector2(0, 1), duration).set_trans(Tween.TRANS_QUAD)
 	get_tree().create_tween().tween_property(right, "scale", Vector2(0, 1), duration).set_trans(Tween.TRANS_QUAD)
 	await get_tree().create_timer(duration).timeout
+	left.hide()
+	right.hide()
 	opened.emit()
 
 func close():
+	left.show()
+	right.show()
 	prepare()
+	left.show()
+	right.show()
 	get_tree().create_tween().tween_property(left, "scale", Vector2(1.1, 1), duration).set_trans(Tween.TRANS_BOUNCE)
-	get_tree().create_tween().tween_property(right, "scale", Vector2(-1.1, 1), duration).set_trans(Tween.TRANS_BOUNCE)
+	get_tree().create_tween().tween_property(right, "scale", Vector2(1.1, 1), duration).set_trans(Tween.TRANS_BOUNCE)
 	await get_tree().create_timer(duration + 0.1).timeout
 	closed.emit()
 
 func quit():
-	if OS.get_name() == "Web":
-		return
+	if OS.get_name() == "Web": return
 	close()
 	await get_tree().create_timer(duration + 0.1).timeout
 	get_tree().quit()
